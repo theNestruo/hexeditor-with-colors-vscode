@@ -157,13 +157,15 @@
               "none",
               "dimZeros",
               "categories",
-              "rainbow"
+              "rainbow",
+              "gradient"
             ],
             "markdownEnumDescriptions": [
               "%hexeditor.byteColors.none%",
               "%hexeditor.byteColors.dimZeros%",
               "%hexeditor.byteColors.categories%",
-              "%hexeditor.byteColors.rainbow%"
+              "%hexeditor.byteColors.rainbow%",
+              "%hexeditor.byteColors.gradient%"
             ],
             "default": "none",
             "markdownDescription": "%hexeditor.byteColors%"

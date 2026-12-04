@@ -72,6 +72,7 @@ export const enum ByteColors {
 	DimZeros = "dimZeros",
 	Categories = "categories",
 	Rainbow = "rainbow",
+	Gradient = "gradient"
 }
 
 /** Sizes bytes can be grouped in, matching the values of the `hexeditor.bytesPerGroup` setting. */

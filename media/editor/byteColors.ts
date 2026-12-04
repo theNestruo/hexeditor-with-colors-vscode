@@ -9,7 +9,7 @@ import { ByteColors } from "../../shared/protocol";
  * class in dataDisplay.css.
  */
 export type ByteColorGroup =
-	"zero" | "ascii-printable" | "ascii-other" | "non-ascii" | "ff" | `nibble-${string}`;
+	"zero" | "ascii-printable" | "ascii-other" | "non-ascii" | "ff" | `nibble-${string}` | `gradient-${string}`;
 
 /**
  * Gets the color group of a byte for the `hexeditor.byteColors` setting, or
@@ -34,6 +34,8 @@ export const getByteColorGroup = (
 						: "non-ascii";
 		case ByteColors.Rainbow:
 			return byte === 0 ? "zero" : byte === 0xff ? "ff" : `nibble-${(byte >> 4).toString(16)}`;
+		case ByteColors.Gradient:
+			return `gradient-${(byte >> 4).toString(16)}${(byte & 0x0f).toString(16)}`;
 		default:
 			return undefined;
 	}
