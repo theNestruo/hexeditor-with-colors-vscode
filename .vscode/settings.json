@@ -1,21 +1,24 @@
 // Place your settings in this file to overwrite default and user settings.
 {
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"files.exclude": {
+		"node_modules": true,
 		"out": false // set this to true to hide the "out" folder with the compiled JS files
 	},
 	"search.exclude": {
 		"out": true // set this to false to include "out" folder in search results
 	},
+
 	// Turn off tsc task auto detection since we have the necessary tasks as npm scripts
-	"typescript.tsc.autoDetect": "off",
+	"js/ts.tsc.autoDetect": "off",
 	// TypeScript 7 (`tsc`) has no language service API yet; use the TypeScript 6 install behind the `typescript` alias
-	"typescript.tsdk": "node_modules\\@typescript\\old\\lib",
-	"files.eol": "\n",
-	"typescript.preferences.quoteStyle": "double",
+	"js/ts.tsdk.path": "node_modules\\@typescript\\old\\lib",
+	"js/ts.preferences.quoteStyle": "double",
+
+    // Code style preferences
 	"editor.formatOnSave": true,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"[typescriptreact]": {
-	"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
 	"[typescript]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -23,6 +26,8 @@
 	"[css]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
+	"files.eol": "\n",
+
 	"editor.codeActionsOnSave": {
 		"source.organizeImports": "explicit"
 	}
