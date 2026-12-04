@@ -55,6 +55,8 @@
 	"hexeditor.decodedTextEncoding.ibm500": "EBCDIC (International)",
 	"hexeditor.decodedTextEncoding.ibm1047": "EBCDIC (Latin-1, used by z/OS UNIX)",
 	"hexeditor.decodedTextEncoding.ibm1140": "EBCDIC (US and Canada, with the euro sign)",
+	"hexeditor.decodedTextEncoding.ascii-braille": "Printable ASCII characters and braille glyphs",
+	"hexeditor.decodedTextEncoding.braille": "Renders braille glyphs based on the byte value",
 	"hexEditor.openFile": "Open Active File in Hex Editor",
 	"hexEditor.openInHexEditor": "Open in Hex Editor",
 	"hexEditor.reopenWithTextEditor": "Reopen with Text Editor",

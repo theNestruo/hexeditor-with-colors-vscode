@@ -209,7 +209,9 @@
               "ibm037",
               "ibm500",
               "ibm1047",
-              "ibm1140"
+              "ibm1140",
+              "ascii-braille",
+              "braille"
             ],
             "enumItemLabels": [
               "ASCII",
@@ -243,7 +245,9 @@
               "EBCDIC 037",
               "EBCDIC 500",
               "EBCDIC 1047",
-              "EBCDIC 1140"
+              "EBCDIC 1140",
+              "ASCII-Braille",
+              "Braille"
             ],
             "enumDescriptions": [
               "%hexeditor.decodedTextEncoding.ascii%",
@@ -277,7 +281,9 @@
               "%hexeditor.decodedTextEncoding.ibm037%",
               "%hexeditor.decodedTextEncoding.ibm500%",
               "%hexeditor.decodedTextEncoding.ibm1047%",
-              "%hexeditor.decodedTextEncoding.ibm1140%"
+              "%hexeditor.decodedTextEncoding.ibm1140%",
+              "%hexeditor.decodedTextEncoding.ascii-braille%",
+              "%hexeditor.decodedTextEncoding.braille%"
             ],
             "default": "ascii",
             "markdownDescription": "%hexeditor.decodedTextEncoding%"

@@ -351,6 +351,54 @@ const multiByte = (
 	};
 };
 
+/**
+ * Braille glyph rendering inspired by aticu's contribution to Hexyl
+ * (see https://github.com/sharkdp/hexyl/pull/247)
+ */
+const encodeBraille = (byte: number) => {
+	/* Maps bit positions to Braille bit positions:
+	 * - Maps left/right nibbles to left/right Braille columns
+	 * - Least significant bit down, most significant bit up
+	 * (bit) 7 3 <=> 0 3 (braille bit)
+	 *       6 2 <=> 1 4
+	 *       5 1 <=> 2 5
+	 *       4 0 <=> 6 7
+	 */
+	const brailleBits: number[] = [7, 5, 4, 3, 6, 2, 1, 0];
+	let brailleCharCodePoint = 0x2800;
+	for (let bit = 0; bit < 8; bit++) {
+		brailleCharCodePoint |= (byte >> bit & 1) << brailleBits[bit];
+	}
+	return brailleCharCodePoint;
+}
+
+/** Renders braille glyphs based on the byte value. */
+const braille: IDecoder = {
+	lookbehind: 0,
+	lookahead: 0,
+	decode(cells, bytes, start, end) {
+		for (let i = start; i < end; i++) {
+			cells.character(i, 1, encodeBraille(bytes[i]));
+		}
+	},
+	encode: encodeAscii,
+};
+
+/** Printable ASCII characters and braille glyphs. */
+const asciiBraille: IDecoder = {
+	lookbehind: 0,
+	lookahead: 0,
+	decode(cells, bytes, start, end) {
+		for (let i = start; i < end; i++) {
+			cells.character(i, 1,
+					(bytes[i] >= 0x20 && bytes[i] < 0x7F)
+						? bytes[i]
+						: encodeBraille(bytes[i]));
+		}
+	},
+	encode: encodeAscii,
+};
+
 const inRange = (b: number, from: number, to: number) => b >= from && b <= to;
 
 /** An encoding the decoded text can be shown in. */
@@ -453,6 +501,8 @@ export const decodedTextEncodings: readonly IDecodedTextEncoding[] = [
 	{ id: "ibm500", label: "EBCDIC 500", createDecoder: () => singleByte(ebcdic500) },
 	{ id: "ibm1047", label: "EBCDIC 1047", createDecoder: () => singleByte(ebcdic1047) },
 	{ id: "ibm1140", label: "EBCDIC 1140", createDecoder: () => singleByte(ebcdic1140) },
+	{ id: "ascii-braille", label: "ASCII + Braille glyphs", createDecoder: () => asciiBraille },
+	{ id: "braille", label: "Braille glyphs", createDecoder: () => braille },
 ];
 
 const decoders = new Map<string, IDecoder>();
