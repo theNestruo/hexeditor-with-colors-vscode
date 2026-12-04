@@ -44,7 +44,7 @@ describe("HexEditorProvider guards", () => {
 	};
 
 	const createProvider = () => {
-		const provider = new HexEditorProvider({} as any, {} as any, {} as any, {} as any);
+		const provider = new HexEditorProvider({} as any, {} as any, {} as any);
 		const changes: unknown[] = [];
 		provider.onDidChangeCustomDocument(e => changes.push(e));
 		const sent: ToWebviewMessage[] = [];

@@ -2,7 +2,6 @@
  * Copyright (C) Microsoft Corporation. All rights reserved.
  *--------------------------------------------------------*/
 
-import { TelemetryReporter } from "@vscode/extension-telemetry";
 import { expect } from "chai";
 import { promises as fs } from "fs";
 import * as vscode from "vscode";
@@ -316,11 +315,9 @@ describe("hex editor (integration)", function () {
 		const backup = await editor.document.backup(destination);
 
 		// This is what VS Code does when restoring after a hot exit.
-		const telemetry = { sendTelemetryEvent: () => {} } as unknown as TelemetryReporter;
 		const { document: restored } = await HexDocument.create(
 			editor.uri,
 			{ backupId: backup.id, untitledDocumentData: undefined },
-			telemetry,
 			undefined,
 		);
 		expect(restored.isSynced).to.equal(false);

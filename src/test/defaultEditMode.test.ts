@@ -2,7 +2,6 @@
  * Copyright (C) Microsoft Corporation. All rights reserved.
  *--------------------------------------------------------*/
 
-import type { TelemetryReporter } from "@vscode/extension-telemetry";
 import { expect } from "chai";
 import * as vscode from "vscode";
 import { HexDocumentEditOp } from "../../shared/hexDocumentModel";
@@ -11,7 +10,6 @@ import { getTempFile } from "./util";
 
 describe("HexDocument", () => {
 	describe("defaultEditMode", () => {
-		const telemetryReporter = { sendTelemetryEvent: () => {} } as unknown as TelemetryReporter;
 		const openContext: vscode.CustomDocumentOpenContext = {
 			backupId: undefined,
 			untitledDocumentData: undefined,
@@ -24,7 +22,7 @@ describe("HexDocument", () => {
 
 		const openDocument = async () => {
 			const uri = await getTempFile(new Uint8Array([1, 2, 3]));
-			const { document } = await HexDocument.create(uri, openContext, telemetryReporter, undefined);
+			const { document } = await HexDocument.create(uri, openContext, undefined);
 			return document;
 		};
 

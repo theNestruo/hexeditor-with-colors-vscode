@@ -15,8 +15,8 @@ import {
 	PasteMode,
 	ToWebviewMessage,
 } from "../../shared/protocol";
-import { HexDocument } from "../hexDocument";
 import { copyAsFormats } from "../copyAs";
+import { HexDocument } from "../hexDocument";
 import { HexEditorProvider } from "../hexEditorProvider";
 import { getTestFileAccessor } from "./util";
 
@@ -33,7 +33,7 @@ describe("HexEditorProvider clipboard and delete", () => {
 		);
 
 	const sendMessage = (document: HexDocument, message: FromWebviewMessage) => {
-		const provider = new HexEditorProvider({} as any, {} as any, {} as any, {} as any);
+		const provider = new HexEditorProvider({} as any, {} as any, {} as any);
 		const messaging = { sendEvent: () => {} } as unknown as ExtensionHostMessageHandler;
 		return (provider as any).onMessage(messaging, document, message) as Promise<
 			ToWebviewMessage | undefined

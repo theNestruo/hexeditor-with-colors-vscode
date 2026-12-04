@@ -2,7 +2,6 @@
  * Copyright (C) Microsoft Corporation. All rights reserved.
  *--------------------------------------------------------*/
 
-import { TelemetryReporter } from "@vscode/extension-telemetry";
 import { expect } from "chai";
 import { promises as fs } from "fs";
 import * as vscode from "vscode";
@@ -14,7 +13,6 @@ import { HexDocument } from "../hexDocument";
 import { getTempFile } from "./util";
 
 describe("HexDocument", () => {
-	const telemetry = { sendTelemetryEvent: () => {} } as unknown as TelemetryReporter;
 	const original = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 	const documents: HexDocument[] = [];
 
@@ -25,7 +23,6 @@ describe("HexDocument", () => {
 		const { document } = await HexDocument.create(
 			uri,
 			{ backupId: undefined, untitledDocumentData: undefined, ...context },
-			telemetry,
 			undefined,
 		);
 		documents.push(document);
@@ -55,7 +52,7 @@ describe("HexDocument", () => {
 			(["original", "modified"] as const).map(async side => {
 				const uri = (await getTempFile(original)).with({ query: `side=${side}&token=t` });
 				const context = { backupId: undefined, untitledDocumentData: undefined };
-				const { document } = await HexDocument.create(uri, context, telemetry, builder);
+				const { document } = await HexDocument.create(uri, context, builder);
 				documents.push(document);
 				return document;
 			}),
@@ -89,7 +86,6 @@ describe("HexDocument", () => {
 			const restored = await HexDocument.create(
 				file,
 				{ backupId: backupUri.toString(), untitledDocumentData: undefined },
-				telemetry,
 				undefined,
 			);
 			documents.push(restored.document);

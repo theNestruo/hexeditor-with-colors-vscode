@@ -8,8 +8,7 @@ import { tmpdir } from "os";
 import { join } from "path";
 import * as vscode from "vscode";
 import { inspectableTypes } from "../../media/editor/dataInspectorProperties";
-import { HexDocumentModel } from "../../shared/hexDocumentModel";
-import { HexDocumentEditOp } from "../../shared/hexDocumentModel";
+import { HexDocumentEditOp, HexDocumentModel } from "../../shared/hexDocumentModel";
 import { MessageType } from "../../shared/protocol";
 import { Backup } from "../backup";
 import { HexDocument } from "../hexDocument";
@@ -76,8 +75,7 @@ describe("HexEditorProvider", () => {
 
 	it("warns when restoring edits backed up for a different version of the file", async () => {
 		const registry = { getDiff: () => ({ builder: undefined, dispose: () => undefined }) };
-		const telemetry = { sendTelemetryEvent: () => undefined };
-		const provider = new HexEditorProvider({} as any, telemetry as any, {} as any, registry as any);
+		const provider = new HexEditorProvider({} as any, {} as any, registry as any);
 		const uri = vscode.Uri.file(join(dir, "restored.bin"));
 		await fs.writeFile(uri.fsPath, new Uint8Array([1, 2, 3]));
 		const backupUri = vscode.Uri.file(join(dir, "restored.backup"));
@@ -112,7 +110,6 @@ describe("HexEditorProvider", () => {
 		const dataInspectorView = { handleEditorMessage: (m: (typeof sent)[0]) => sent.push(m) };
 		const provider = new HexEditorProvider(
 			{} as any,
-			{} as any,
 			dataInspectorView as any,
 			{} as any,
 		);
@@ -138,7 +135,6 @@ describe("HexEditorProvider", () => {
 		const sent: { method: string; data?: ArrayBuffer; selected?: number }[] = [];
 		const dataInspectorView = { handleEditorMessage: (m: (typeof sent)[0]) => sent.push(m) };
 		const provider = new HexEditorProvider(
-			{} as any,
 			{} as any,
 			dataInspectorView as any,
 			{} as any,
@@ -176,7 +172,6 @@ describe("HexEditorProvider", () => {
 		const dataInspectorView = { handleEditorMessage: (m: (typeof sent)[0]) => sent.push(m) };
 		const provider = new HexEditorProvider(
 			{} as any,
-			{} as any,
 			dataInspectorView as any,
 			{} as any,
 		);
@@ -202,7 +197,7 @@ describe("HexEditorProvider", () => {
 	it("tells the webview it saved when saving as the document's own file", async () => {
 		const sent: unknown[] = [];
 		const registry = { getMessaging: () => [{ sendEvent: (m: unknown) => sent.push(m) }] };
-		const provider = new HexEditorProvider({} as any, {} as any, {} as any, registry as any);
+		const provider = new HexEditorProvider({} as any, {} as any, registry as any);
 		const model = new HexDocumentModel({
 			accessor: await getTestFileAccessor(new Uint8Array(4)),
 			isFiniteSize: true,
@@ -223,7 +218,6 @@ describe("HexEditorProvider", () => {
 });
 
 describe("HexEditorProvider closing documents", () => {
-	const telemetry = { sendTelemetryEvent: () => undefined };
 	const registry = {
 		getDiff: () => ({ builder: undefined, dispose: () => undefined }),
 		getMessaging: () => [],
@@ -252,7 +246,7 @@ describe("HexEditorProvider closing documents", () => {
 		);
 
 	it("doesn't fail when closed while reloading after a revert", async () => {
-		const provider = new HexEditorProvider({} as any, telemetry as any, {} as any, registry as any);
+		const provider = new HexEditorProvider({} as any, {} as any, registry as any);
 		const rejections = await unhandledRejections(async () => {
 			const document = await openDocument(provider);
 			await document.revert();
@@ -265,7 +259,6 @@ describe("HexEditorProvider closing documents", () => {
 		const context = { extensionUri: vscode.Uri.file("/extension") };
 		const provider = new HexEditorProvider(
 			context as any,
-			telemetry as any,
 			{} as any,
 			registry as any,
 		);

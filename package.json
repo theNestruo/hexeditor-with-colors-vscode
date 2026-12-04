@@ -552,7 +552,6 @@
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
     "@vscode/codicons": "0.0.45",
-    "@vscode/extension-telemetry": "^1.5.2",
     "cockatiel": "^4.0.0",
     "diff": "^9.0.0",
     "jotai": "^3.0.2",
