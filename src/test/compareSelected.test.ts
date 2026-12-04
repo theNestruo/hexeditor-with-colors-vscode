@@ -23,7 +23,7 @@ describe("Compare Selected", function () {
 	let dir: string;
 
 	before(async () => {
-		const extension = vscode.extensions.getExtension("ms-vscode.hexeditor")!;
+		const extension = vscode.extensions.getExtension("theNestruo.hexeditor-with-colors")!;
 		registry = (await extension.activate()).registry;
 		dir = await fs.mkdtemp(join(tmpdir(), "vscode-hexeditor-compare-"));
 	});

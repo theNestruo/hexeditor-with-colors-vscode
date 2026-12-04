@@ -7,15 +7,15 @@ import { promises as fs } from "fs";
 import * as vscode from "vscode";
 import { HexDocumentEdit, HexDocumentEditOp } from "../../shared/hexDocumentModel";
 import {
-	FromWebviewMessage,
-	MessageType,
-	PasteMode,
-	ReadRangeResponseMessage,
-	ReadyResponseMessage,
-	SearchProgressMessage,
-	SetEditsMessage,
-	SetEditsReason,
-	ToWebviewMessage,
+    FromWebviewMessage,
+    MessageType,
+    PasteMode,
+    ReadRangeResponseMessage,
+    ReadyResponseMessage,
+    SearchProgressMessage,
+    SetEditsMessage,
+    SetEditsReason,
+    ToWebviewMessage,
 } from "../../shared/protocol";
 import { deserializeEdits, serializeEdits } from "../../shared/serialization";
 import { HexDocument } from "../hexDocument";
@@ -62,7 +62,7 @@ describe("hex editor (integration)", function () {
 	let registry: HexEditorRegistry;
 
 	before(async () => {
-		const extension = vscode.extensions.getExtension("ms-vscode.hexeditor")!;
+		const extension = vscode.extensions.getExtension("theNestruo.hexeditor-with-colors")!;
 		registry = (await extension.activate()).registry;
 	});
 

@@ -6,11 +6,11 @@ import { expect } from "chai";
 import * as vscode from "vscode";
 import { HexDecorator, HexDecoratorType } from "../../shared/decorators";
 import {
-	DisplayOffsetMap,
-	findDifference,
-	getDifferences,
-	toDisplayOffsets,
-	toFileOffsets,
+    DisplayOffsetMap,
+    findDifference,
+    getDifferences,
+    toDisplayOffsets,
+    toFileOffsets,
 } from "../../shared/diffOffsets";
 import { DiffExtensionHostMessageHandler } from "../../shared/diffWorkerProtocol";
 import { HexDiffModel } from "../../shared/hexDiffModel";
@@ -275,7 +275,7 @@ describe("diff", () => {
 		let handler: DiffExtensionHostMessageHandler;
 
 		before(() => {
-			const extension = vscode.extensions.getExtension("ms-vscode.hexeditor")!;
+			const extension = vscode.extensions.getExtension("theNestruo.hexeditor-with-colors")!;
 			worker = prepareLazyInitDiffWorker(extension.extensionUri, d => disposables.push(d))();
 		});
 
