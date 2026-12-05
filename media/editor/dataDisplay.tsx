@@ -8,6 +8,7 @@ import { EditRangeOp, HexDocumentEditOp } from "../../shared/hexDocumentModel";
 import {
 	ByteColors,
 	CopyFormat,
+	DecodedTextColors,
 	DeleteAcceptedMessage,
 	InspectorLocation,
 	MessageType,
@@ -45,8 +46,8 @@ import {
 } from "./dataDisplayContext";
 import { DataInspectorAside } from "./dataInspector";
 import {
-	DecodedKind,
 	decodeCells,
+	DecodedKind,
 	encodeCharacter,
 	getDecodingContext,
 	IDecodedCells,
@@ -90,8 +91,9 @@ const byteCellStyles = new Map<string, IByteCellStyles>();
  * Gets the classes of cells by byte value, so that rendering a cell is a
  * lookup. The tables are built once for each setting.
  */
-const getByteCellStyles = (byteColors: ByteColors): IByteCellStyles => {
-	let styles = byteCellStyles.get(byteColors);
+const getByteCellStyles = (byteColors: ByteColors, decodedTextColors: DecodedTextColors): IByteCellStyles => {
+	const key = `${byteColors}|${decodedTextColors}`;
+	let styles = byteCellStyles.get(key);
 	if (styles) {
 		return styles;
 	}
@@ -100,24 +102,27 @@ const getByteCellStyles = (byteColors: ByteColors): IByteCellStyles => {
 	const characterClasses: (string | undefined)[] = [];
 	const symbolClasses: (string | undefined)[] = [];
 	for (let value = 0; value < 256; value++) {
-		const group = getByteColorGroup(byteColors, value);
+		const byteGroup = getByteColorGroup(byteColors, value);
+		const characterGroup = getByteColorGroup(decodedTextColors, value);
 		// Zeros are dimmed like the symbols in the decoded text, and other bytes
 		// get the color of their group.
-		const colorClass =
-			group === undefined
-				? undefined
-				: group === "zero"
-					? style.byteZero
-					: clsx(style.byteColor, style[toClassName(`byte-${group}`)]);
-		byteClasses[value] = colorClass;
-		characterClasses[value] = colorClass;
+		const byteColorClass =
+			byteGroup === undefined ? undefined
+				: byteGroup === "zero" ? style.byteZero
+				: clsx(style.byteColor, style[toClassName(`byte-${byteGroup}`)]);
+		const characterColorClass =
+			characterGroup === undefined ? undefined
+				: characterGroup === "zero" ? style.byteZero
+				: clsx(style.byteColor, style[toClassName(`byte-${characterGroup}`)]);
+		byteClasses[value] = byteColorClass;
+		characterClasses[value] = characterColorClass;
 		symbolClasses[value] =
-			group === undefined || group === "zero"
+			characterGroup === undefined || characterGroup === "zero"
 				? style.nonGraphicChar
-				: clsx(colorClass, style.nonGraphicChar);
+				: clsx(characterColorClass, style.nonGraphicChar);
 	}
 	styles = { byteClasses, characterClasses, symbolClasses };
-	byteCellStyles.set(byteColors, styles);
+	byteCellStyles.set(key, styles);
 	return styles;
 };
 
@@ -1354,7 +1359,7 @@ const DataRowContents: React.FC<{
 	let memoValue = "";
 	const ctx = useDisplayContext();
 	const map = useAtomValue(select.displayOffsets);
-	const cellStyles = getByteCellStyles(useAtomValue(select.byteColors));
+	const cellStyles = getByteCellStyles(useAtomValue(select.byteColors), useAtomValue(select.decodedTextColors));
 	const showDecodedText = decoded !== undefined;
 	for (let i = 0; i < rawBytes.length; i++) {
 		memoValue += "," + rawBytes[i];

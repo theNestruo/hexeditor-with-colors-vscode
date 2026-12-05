@@ -75,6 +75,14 @@ export const enum ByteColors {
 	Gradient = "gradient"
 }
 
+/** How decoded text is colored by their value, from the `hexeditor.decodedTextColors` setting. */
+export const enum DecodedTextColors {
+	None = "none",
+	DimNonPrintable = "dimNonPrintable",
+	Categories = "categories",
+	Rainbow = "rainbow"
+}
+
 /** Sizes bytes can be grouped in, matching the values of the `hexeditor.bytesPerGroup` setting. */
 export const bytesPerGroupChoices: readonly number[] = [1, 2, 4, 8, 16];
 
@@ -90,6 +98,7 @@ export interface IEditorSettings {
 	renderControlCharacters: boolean;
 	/** Encoding of the decoded text, one of `decodedTextEncodings` in media/editor/decodedText.ts. */
 	decodedTextEncoding: string;
+	decodedTextColors: DecodedTextColors;
 }
 
 export interface ICodeSettings {

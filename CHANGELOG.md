@@ -2,9 +2,10 @@
 
 - Rebased on post-v1.12 (1.12.0 - December 1, 2026)
 - Changes from `ms-vscode:hexeditor`:
-	- Remove telemetry again
-	- Restored gradient colors scheme
-	- Restored Braille glyphs for decoded text
+	- Remove telemetry
+	- Added gradient color scheme: Bytes are gradient colored
+	- Added braille decoded text encoding: Printable ASCII characters and braille glyphs based on the byte value
+	- Added separate options to be able to use different color schemes in hex and decoded text
 
 ## 2.2.0
 

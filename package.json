@@ -290,6 +290,23 @@
             ],
             "default": "ascii",
             "markdownDescription": "%hexeditor.decodedTextEncoding%"
+          },
+          "hexeditor.decodedTextColors": {
+            "type": "string",
+            "enum": [
+              "none",
+              "dimNonPrintable",
+              "categories",
+              "rainbow"
+            ],
+            "markdownEnumDescriptions": [
+              "%hexeditor.decodedTextColors.none%",
+              "%hexeditor.decodedTextColors.dimNonPrintable%",
+              "%hexeditor.decodedTextColors.categories%",
+              "%hexeditor.decodedTextColors.rainbow%"
+            ],
+            "default": "none",
+            "markdownDescription": "%hexeditor.decodedTextColors%"
           }
         }
       }

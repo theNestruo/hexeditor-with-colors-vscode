@@ -12,6 +12,7 @@ import {
 	ByteColors,
 	CopyFormat,
 	dataInspectorLookahead,
+	DecodedTextColors,
 	Endianness,
 	ExtensionHostMessageHandler,
 	FromWebviewMessage,
@@ -51,6 +52,7 @@ const defaultEditorSettings: Readonly<IEditorSettings> = {
 	byteColors: ByteColors.None,
 	renderControlCharacters: false,
 	decodedTextEncoding: "ascii",
+	decodedTextColors: DecodedTextColors.None
 };
 
 const editorSettingsKeys = Object.keys(defaultEditorSettings) as readonly (keyof IEditorSettings)[];

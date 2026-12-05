@@ -10,54 +10,39 @@ Fork of Microsoft [Hex Editor](https://marketplace.visualstudio.com/items?itemNa
 ## Changes
 
 - Remove telemetry
-- Added gradient colors scheme
-- Added Braille glyphs for decoded text
+- Added gradient color scheme: Bytes are gradient colored
+- Added braille decoded text encoding: Printable ASCII characters and braille glyphs based on the byte value
+- Added separate options to be able to use different color schemes in hex and decoded text
 
-Already included in Hex Editor (post v1.12.0 - December 1, 2026):
+Previous changes that now are part of the base Microsoft [Hex Editor](https://marketplace.visualstudio.com/items?itemName=ms-vscode.hexeditor) (post v1.12.0 - December 1, 2026):
 
-- ~~Reduce decoded text cell width (fixes [#566](https://github.com/microsoft/vscode-hexeditor/issues/566), [PR](https://github.com/microsoft/vscode-hexeditor/pull/601))~~
-- ~~Add "Open in Hex Editor" command ([PR](https://github.com/microsoft/vscode-hexeditor/pull/602))~~
-- ~~Add rendering styles: colors for both bytes and decoded text, and glyphs for decoded text (fixes [#567](https://github.com/microsoft/vscode-hexeditor/issues/597), [PR](https://github.com/microsoft/vscode-hexeditor/pull/603))~~
+- ~~Reduce decoded text cell width~~
+- ~~Add "Open in Hex Editor" command~~
+- ~~Add rendering styles: colors for both bytes and decoded text, and glyphs for decoded text~~ (partial implementation)
 
 ## New settings
 
 ### Color scheme
 
-- [`hexeditor.byteColors`](vscode://settings/hexeditor.byteColorScheme):
-	- `gradient` (new): Bytes are gradient colored.
+- [`hexeditor.byteColors`](vscode://settings/hexeditor.byteColors):
+
+	- `gradient` (new option): Bytes are gradient colored.
+
 - [`hexeditor.decodedTextEncoding`](vscode://settings/hexeditor.decodedTextEncoding):
-	- `hexeditor.decodedTextEncoding.ascii-braille` (new): Printable ASCII characters and braille glyphs
-	- `hexeditor.decodedTextEncoding.braille` (new): Renders braille glyphs based on the byte value
 
-<!--
-	TO BE RESTORED AFTER THE REBASE
+	- `ascii-braille` (new option): Printable ASCII characters and braille glyphs.
 
-### Character tables
+	- `braille` (new option): Renders braille glyphs based on the byte value.
 
-- [`hexeditor.style.nonPrintableAsciiCharacter`](vscode://settings/hexeditor.style.nonPrintableAsciiCharacter): Rendering style for non-printable ASCII within the decoded text
-- [`hexeditor.style.printableAsciiCharacter`](vscode://settings/hexeditor.style.printableAsciiCharacter): Rendering style for printable ASCII within the decoded text
-- [`hexeditor.style.nonAsciiCharacter`](vscode://settings/hexeditor.style.nonAsciiCharacter): Rendering style for non-ASCII within the decoded text
+- [`hexeditor.decodedTextColors`](vscode://settings/hexeditor.decodedTextColors) (new setting): Colors bytes by their value in the decoded text, so that patterns in the data stand out.
 
-Values:
+	- `none`: Decoded text is not colored.
 
-- `dot`: Renders a regular dot
-- `middot`: Renders a middle dot (lighter than a regular dot)
-- `bullet`: Renders a bullet
-- `cross`: Renders a cross (a multiplication sign)
-- `symbol`: Renders a glyph that represents the control code
-- `ascii`: Renders the actual ASCII character
-- `braille`: Renders a braille glyph based on the byte value
+	- `dimNonPrintable`: Non-printable ASCII (such as whitespace and control characters), and non-ASCII bytes are dimmed, so that the text stands out.
 
-Table:
+	- `categories`: Decoded text is colored by category: printable ASCII, other ASCII (such as whitespace and control characters), and non-ASCII. Zero bytes are dimmed.
 
-| Category            | `dot`  | `middot`  | `bullet`  | `cross`  | `symbol` | `ascii` | `braille` |
-|---------------------|--------|-----------|-----------|----------|----------|---------|-----------|
-| `nonPrintableAscii` | `dot`* | `middot`* | `bullet`* | `cross`* | `symbol` |         | `braille` |
-| `printableAscii`    |        |           |           |          |          | `ascii` | `braille` |
-| `nonAscii`          | `dot`  | `middot`  | `bullet`  | `cross`  |          |         | `braille` |
-
-&ast; Particularly relevant characters (NUL 0x00, TAB 0x09, LF 0x0A, CR 0x0D, whitepace 0x20, and DEL 0x7F) will use their own glyphs
--->
+	- `rainbow`: Decoded text is colored by their first hex digit, so that `00`-`0F`, `10`-`1F` and so on each get their own color. Zero bytes are dimmed.
 
 ## Credits
 
