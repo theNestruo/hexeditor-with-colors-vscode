@@ -612,14 +612,8 @@
     "typescript-eslint": {
       "@typescript/native": "$@typescript/native"
     },
-    "mocha": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.9"
-    },
-    "test-exclude": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.9"
-    }
+    "glob": "^14.0.6",
+		"minimatch": "^11.0.11"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
